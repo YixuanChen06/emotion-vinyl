@@ -1,8 +1,17 @@
 # 情绪黑胶 · Emotion Vinyl
 
+**[在线演示 ↗](https://yixuanchen06.github.io/emotion-vinyl/)**
+
 将本地音频频率与中英文文本情绪，刻录成一张独一无二的黑胶年轮海报。
 
+[![暮色潮汐 · 10 秒黑胶旋转演示](./emotion-vinyl.gif)](https://yixuanchen06.github.io/emotion-vinyl/)
+
+<details>
+<summary>查看完整界面截图</summary>
+
 ![暮色潮汐演示界面](./preview.png)
+
+</details>
 
 ## 开始刻录
 
