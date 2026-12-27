@@ -1,0 +1,477 @@
+@import "tailwindcss";
+body {
+  margin: 0;
+  background: #0b0d12;
+  font:
+    14px/1.45 "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.app {
+  --panel: color-mix(in srgb, var(--ink) 3.5%, var(--bg));
+  --muted: color-mix(in srgb, var(--ink) 62%, var(--bg));
+  --line: color-mix(in srgb, var(--ink) 13%, var(--bg));
+  --soft: color-mix(in srgb, var(--ink) 6%, var(--bg));
+  --tint: color-mix(in srgb, var(--accent) 10%, var(--panel));
+  background: var(--bg);
+  color: var(--ink);
+  height: 100dvh;
+  display: grid;
+  grid-template: 52px minmax(0, 1fr) / 1fr clamp(374px, 32vw, 510px);
+}
+header {
+  grid-column: 1/-1;
+  padding: 0 2vw;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  z-index: 4;
+}
+.logo {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle,
+      var(--panel) 6%,
+      var(--accent) 8% 26%,
+      transparent 28%
+    ),
+    repeating-radial-gradient(
+      circle,
+      var(--accent) 0 1.25px,
+      transparent 1.8px 3.25px
+    );
+  border: 1px solid var(--accent);
+}
+h1 {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+}
+small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.badge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 4px;
+}
+button {
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  transition: 0.18s;
+  border-radius: 7px;
+  white-space: nowrap;
+}
+button:hover,
+.drop:hover,
+.over {
+  color: var(--accent);
+  background: var(--tint);
+}
+button svg,
+h2 svg {
+  width: 17px;
+  height: 17px;
+}
+nav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg);
+  border-radius: 9px;
+  padding: 3px;
+  border: 1px solid var(--line);
+}
+nav button {
+  height: 30px;
+  width: 112px;
+  color: var(--muted);
+}
+nav [aria-pressed="true"] {
+  background: var(--line);
+  color: var(--ink);
+  font-weight: 600;
+}
+.primary,
+.play,
+.primary:hover,
+.play:hover {
+  background: var(--accent);
+  color: var(--contrast);
+}
+.primary {
+  height: 34px;
+  padding: 0 14px;
+  font-weight: 650;
+}
+.primary:hover,
+.play:hover {
+  filter: brightness(1.09);
+}
+.menu,
+.tip,
+.transport {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 26px #0003;
+}
+.menu,
+.tip {
+  position: absolute;
+  right: 0;
+  top: 41px;
+  padding: 6px;
+  border-radius: 12px;
+}
+.menu button {
+  padding: 12px;
+}
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  position: relative;
+  background:
+    radial-gradient(ellipse, var(--soft), transparent 70%),
+    radial-gradient(
+        circle,
+        color-mix(in srgb, var(--ink) 8%, transparent) 0.65px,
+        transparent 0.9px
+      )
+      center/21px 21px;
+}
+.meta {
+  position: absolute;
+  inset: 24px 28px auto;
+  color: var(--muted);
+  font: 12px monospace;
+  letter-spacing: 0.09em;
+}
+.meta svg,
+h2 svg,
+.drop svg,
+b,
+.link,
+p,
+output,
+.transport [aria-pressed="true"] {
+  color: var(--accent);
+}
+.space {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+canvas {
+  width: min(94cqw, 98cqh);
+  aspect-ratio: 1;
+  filter: drop-shadow(0 17px 17px #0005);
+}
+.tip {
+  position: fixed;
+  pointer-events: none;
+  right: auto;
+  padding: 12px 16px;
+  max-width: 245px;
+  overflow-wrap: anywhere;
+  z-index: 5;
+}
+.transport {
+  height: 60px;
+  padding: 0 22px 0 10px;
+  gap: 15px;
+  border-radius: 40px;
+  font: 12px monospace;
+  width: min(510px, 92%);
+}
+.play {
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  flex: none;
+}
+.wave {
+  flex: 1;
+  height: 30px;
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  position: relative;
+}
+.wave i {
+  flex: 1;
+  background: var(--muted);
+  border-radius: 4px;
+}
+.wave input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  cursor: pointer;
+}
+.wave:focus-within {
+  outline: 1px dotted var(--accent);
+}
+.shuffle {
+  padding: 4px 15px 4px 0;
+  border-right: 1px solid var(--line);
+  border-radius: 0;
+}
+.hint {
+  margin: 16px 0 24px;
+}
+aside {
+  background: var(--panel);
+  border-left: 1px solid var(--line);
+  padding: 0 clamp(19px, 2vw, 36px);
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  --gap: clamp(10px, 1.65vh, 20px);
+}
+section {
+  padding: var(--gap) 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+section + section {
+  border-top: 1px solid var(--line);
+}
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: var(--gap);
+}
+.link {
+  font-size: 12px;
+  font-weight: 400;
+}
+.drop,
+textarea {
+  width: 100%;
+  height: clamp(80px, 10.6vh, 125px);
+  border-radius: 11px;
+  background: var(--soft);
+}
+.drop {
+  border: 1px dashed color-mix(in srgb, var(--ink) 26%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.drop:focus-within,
+input:focus-visible,
+textarea:focus {
+  outline: 1px solid var(--accent);
+}
+textarea {
+  padding: 9px;
+  resize: vertical;
+}
+.theme {
+  flex-direction: column;
+  color: var(--muted);
+  gap: 9px;
+  font-size: 12px;
+}
+.theme i {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: white;
+  filter: drop-shadow(0 1px 2px #0003);
+}
+.theme svg {
+  filter: drop-shadow(0 1px 2px #000a);
+}
+.theme[aria-pressed="true"] i {
+  outline: 1.5px solid var(--accent);
+  outline-offset: 3px;
+}
+.theme[aria-pressed="true"] {
+  color: var(--accent);
+}
+.styles button,
+.field input,
+.stat {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  height: clamp(32px, 4.3vh, 42px);
+}
+.styles button {
+  font-size: 12px;
+  gap: 5px;
+}
+.styles [aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--tint);
+}
+.slider,
+.field {
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  gap: 16px;
+  color: var(--muted);
+}
+.slider {
+  margin-top: var(--gap);
+}
+.slider input {
+  height: 4px;
+  border-radius: 5px;
+  appearance: none;
+  flex: 1;
+  cursor: pointer;
+  accent-color: var(--accent);
+}
+.slider input::-webkit-slider-thumb {
+  appearance: none;
+  background: var(--accent);
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+}
+output {
+  font: 13px monospace;
+  width: 34px;
+  text-align: right;
+}
+.field {
+  justify-content: space-between;
+}
+.field + .field {
+  margin-top: 9px;
+}
+.field input {
+  width: calc(100% - 102px);
+  color: var(--ink);
+  padding: 0 12px;
+}
+.stat {
+  text-align: center;
+  height: auto;
+  padding: 10px 0;
+  border: none;
+}
+.stat small {
+  font-size: 11px;
+}
+.stat strong {
+  display: block;
+  font: 600 clamp(13px, 1.1vw, 16px) monospace;
+  margin-top: 5px;
+}
+@media (max-height: 820px) {
+  aside {
+    --gap: 10px;
+  }
+  .field input {
+    height: 31px;
+  }
+  .drop {
+    height: 75px;
+  }
+  .stat {
+    padding: 6px 0;
+  }
+  .hint {
+    margin: 11px 0 14px;
+  }
+}
+@media (max-width: 920px) {
+  .badge {
+    display: none;
+  }
+  .transport {
+    gap: 9px;
+  }
+  .wave {
+    gap: 1px;
+  }
+}
+@media (max-width: 780px) {
+  .app {
+    height: auto;
+    display: block;
+  }
+  header {
+    height: 99px;
+    align-items: flex-start !important;
+    padding: 10px 16px;
+  }
+  nav {
+    bottom: 7px;
+    width: 92%;
+  }
+  nav button {
+    flex: 1;
+  }
+  h1 {
+    font-size: 17px;
+  }
+  .space {
+    flex: none;
+    height: min(97vw, 65vh);
+    margin-top: 27px;
+  }
+  .meta {
+    inset: 14px 17px auto;
+  }
+  .hint {
+    margin: 12px 0 18px;
+  }
+  .transport {
+    padding-right: 14px;
+    height: 52px;
+    gap: 8px;
+  }
+  .shuffle {
+    padding-right: 8px;
+  }
+  .play {
+    width: 33px;
+    height: 33px;
+  }
+  aside {
+    border-top: 1px solid var(--line);
+    --gap: 16px;
+  }
+  .primary {
+    padding: 0 9px;
+    font-size: 12px;
+  }
+  .styles button {
+    font-size: 11px;
+  }
+  .stat strong {
+    font-size: 12px;
+  }
+}
