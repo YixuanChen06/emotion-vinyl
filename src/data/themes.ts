@@ -1,0 +1,38 @@
+export const themes = [
+  {
+    name: "黑胶曜石",
+    bg: "#0B0D12",
+    ink: "#f6f4ee",
+    colors: ["#F59E0B", "#22D3EE", "#F43F5E"],
+    accent: "#ffb347",
+    paper: "#f2dfb9",
+    font: "sans-serif",
+  },
+  {
+    name: "纸本画廊",
+    bg: "#F3EDE2",
+    ink: "#1C1917",
+    colors: ["#1C1917", "#DC2626", "#2563EB"],
+    accent: "#b02820",
+    paper: "#fff1d6",
+    font: "serif",
+  },
+  {
+    name: "青绿水墨",
+    bg: "#091315",
+    ink: "#effaf7",
+    colors: ["#2DD4BF", "#EAB308", "#94A3B8"],
+    accent: "#2DD4BF",
+    paper: "#d3ede2",
+    font: "serif",
+  },
+  {
+    name: "午夜极光",
+    bg: "#0D0B1A",
+    ink: "#fff1fb",
+    colors: ["#FB7185", "#A78BFA", "#38BDF8"],
+    accent: "#FB7185",
+    paper: "#f6ddef",
+    font: "sans-serif",
+  },
+];
